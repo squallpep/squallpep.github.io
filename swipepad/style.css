@@ -1,0 +1,28 @@
+:root{color-scheme:light dark;--bg:#fbf8f4;--card:#ffffffcc;--text:#24201c;--muted:#6d655c;--accent:#34D399;--accent2:#F5B94A;--line:#e8e0d6}
+@media (prefers-color-scheme:dark){:root{--bg:#16130f;--card:#221d18cc;--text:#f3eee8;--muted:#aaa196;--line:#3a332b}}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:radial-gradient(1000px 500px at 10% -10%,color-mix(in srgb,var(--accent) 18%,transparent),transparent),radial-gradient(800px 450px at 110% 0%,color-mix(in srgb,var(--accent2) 16%,transparent),transparent),var(--bg);background-attachment:fixed}
+a{color:var(--accent)}
+header{max-width:760px;margin:0 auto;padding:20px 20px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700;font-size:19px;margin-right:auto}
+header img{width:36px;height:36px;border-radius:9px}
+nav{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+nav a{text-decoration:none}
+nav a[aria-current]{color:var(--text);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:12px 20px 40px}
+.carte{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin:18px 0;backdrop-filter:blur(12px)}
+h1{font-size:34px;line-height:1.15;margin:18px 0 6px}
+h2{font-size:21px;margin:26px 0 6px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{margin:6px 0}
+.discret{color:var(--muted);font-size:15px}
+.hero{text-align:center;padding-top:10px}
+.hero img.icone{width:160px;height:160px;border-radius:36px}
+.hero h1{font-size:42px}
+.accroche{font-size:20px;color:var(--muted);margin:4px 0 18px}
+.bouton{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px}
+.fonctions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;text-align:left;margin-top:22px}
+.fonctions div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.fonctions b{display:block;margin-bottom:2px}
+video{width:100%;max-height:80vh;border-radius:22px;background:#000}
+footer{max-width:760px;margin:0 auto;padding:0 20px 36px;color:var(--muted);font-size:14px}
