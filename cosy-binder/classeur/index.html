@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Cosy Binder</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .hero p { max-width: 30em; margin-left: auto; margin-right: auto; }
+  .bouton { font-size: 19px; padding: 14px 28px; margin: 8px 0 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<!-- La page d'un classeur montré à distance (M34). Le lien ouvre d'habitude l'app tout seul (liens universels) ; sinon, ce bouton.
+     La clé est dans la fin du lien (#…) : elle ne quitte jamais le navigateur, et cette page n'envoie rien nulle part. -->
+<main>
+<section class="hero">
+<img class="icone" src="../icon.png" alt="">
+<h1>Cosy Binder</h1>
+<p class="accroche" id="titre">Someone is showing you a binder.</p>
+<p><a class="bouton" id="ouvrir" href="https://squallpep.github.io/cosy-binder/">Open in Cosy Binder</a></p>
+<p class="discret" id="aide">Open this link on an iPhone where Cosy Binder is installed. A link stays open for 24 hours.</p>
+<p class="discret" id="abime" hidden>This link is incomplete. Ask for a new one.</p>
+<p class="discret"><a href="../" id="accueil">About Cosy Binder</a></p>
+</section>
+</main>
+<script>
+  const fr = (navigator.language || '').toLowerCase().startsWith('fr');
+  const textes = fr
+    ? { titre: 'On te montre un classeur.', ouvrir: 'Ouvrir dans Cosy Binder', aide: 'Ouvre ce lien sur un iPhone où Cosy Binder est installé. Un lien reste ouvert 24 h.', abime: 'Ce lien est incomplet. Demandes-en un nouveau.', accueil: 'À propos de Cosy Binder' }
+    : null;
+  if (textes) {
+    document.documentElement.lang = 'fr';
+    for (const [id, texte] of Object.entries(textes)) document.getElementById(id).textContent = texte;
+    document.getElementById('accueil').href = '../fr/';
+  }
+  const fin = location.hash;
+  if (/^#[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{16,}$/.test(fin)) {
+    document.getElementById('ouvrir').href = 'cosybinder://classeur' + fin;
+  } else {
+    document.getElementById('ouvrir').hidden = true;
+    document.getElementById('aide').hidden = true;
+    document.getElementById('abime').hidden = false;
+  }
+</script>
+</body>
+</html>

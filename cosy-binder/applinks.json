@@ -1,0 +1,10 @@
+{
+  "appIDs": [
+    "9YA55968QT.com.squallpep.cosy-binder"
+  ],
+  "components": [
+    {
+      "/": "/cosy-binder/classeur/*"
+    }
+  ]
+}
